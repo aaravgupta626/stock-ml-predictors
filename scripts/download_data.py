@@ -1,7 +1,7 @@
 """Re-download all stock-ml-predictors datasets from Yahoo Finance and verify them.
 
 Caches go to data/ (see src/data.py for what each file is). Verification is
-by row count and date range — Yahoo history grows over time, so the checks
+by row count and date range - Yahoo history grows over time, so the checks
 are "at least as many rows as the bundled copy, same first date", not an
 exact md5 (the bundled files are snapshots, not frozen).
 """

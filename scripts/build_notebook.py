@@ -3,11 +3,11 @@
 Four notebooks became one repo, so the notebook is a guided tour of the
 three analyses rather than four separate files:
 
-1. QCOM polynomial regression (058) — run live, fast.
-2. IBM EPS -> price (020) — run live, fast (linear + small MLP).
-3. Multi-ticker MLP (061) — loads results/multi_ticker_mlp.json (the
+1. QCOM polynomial regression (058) - run live, fast.
+2. IBM EPS -> price (020) - run live, fast (linear + small MLP).
+3. Multi-ticker MLP (061) - loads results/multi_ticker_mlp.json (the
    1,000-epoch Keras run takes ~50 min on CPU; it is not re-run here).
-4. QCOM LSTM (052) — loads results/lstm.json (same reason: 100 epochs
+4. QCOM LSTM (052) - loads results/lstm.json (same reason: 100 epochs
    of PyTorch LSTM training is not a notebook-time job).
 
 `CONCLUSIONS` below is filled in from the real results at build time.
@@ -27,7 +27,7 @@ ROOT = HERE.parent
 NB_PATH = ROOT / "notebooks" / "stock_ml_predictors.ipynb"
 
 CONCLUSIONS = """
-## Conclusions — what actually predicts a stock price here?
+## Conclusions - what actually predicts a stock price here?
 
 - **A polynomial in time** fits QCOM's past (in-sample R² 0.94) and fails
   its future completely (test R² −1,370). Time is not a feature.
@@ -41,7 +41,7 @@ CONCLUSIONS = """
   accuracy 49.6% on test.
 
 The common thread: price-only next-day prediction is a random walk with
-extra steps. The naive baseline — predict no change — is the bar, and none
+extra steps. The naive baseline - predict no change - is the bar, and none
 of these four approaches clears it out of sample. That is the result, and
 it is why the repo reports the baseline next to every model.
 """
@@ -70,7 +70,7 @@ def build() -> nbf.NotebookNode:
             rebuilt from four 2020-2021 notebooks. The honest headline, up
             front: **none of these beats a naive baseline out of sample.**
             The value is in showing exactly where and why each approach
-            fails — in-sample fit is not prediction.
+            fails - in-sample fit is not prediction.
 
             | # | Approach | Source | Verdict |
             | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ def build() -> nbf.NotebookNode:
             extrapolated the curve past the data. Two fixes here: the time
             index is scaled to [0, 1) (raw powers of ~8,805 make the design
             matrix numerically unusable), and every degree is scored on a
-            chronological 80/20 split — no shuffling, because shuffling a
+            chronological 80/20 split - no shuffling, because shuffling a
             time series leaks the future into training.
             """
         ),
@@ -132,7 +132,7 @@ def build() -> nbf.NotebookNode:
         ),
         md(
             """
-            The pattern is the textbook overfitting curve — except it starts
+            The pattern is the textbook overfitting curve - except it starts
             below zero: even a straight line (degree 1) scores test R² −4.54,
             and degree 10 reaches −1,369.94 with a $1,215 test RMSE. The
             naive baseline (predict the last training price forever) is
@@ -146,7 +146,7 @@ def build() -> nbf.NotebookNode:
             ## 2. IBM: does EPS explain the price? (notebook 020)
 
             The original built this dataset (88 rows) and drew a scatter plot
-            — then never built the DNN it was for. The dataset is rebuilt
+            - then never built the DNN it was for. The dataset is rebuilt
             here from Yahoo (month-end closes + analyst EPS estimates at
             earnings dates, 99 rows, 2002–2026) and both models are actually
             fit: a linear baseline and the small MLP the notebook intended.
@@ -186,7 +186,7 @@ def build() -> nbf.NotebookNode:
             0.53 linear / 0.65 MLP). Out of sample it collapses: test R² is
             **negative** for both models. The test set is 2023–2026, when
             IBM re-rated from ~$130 to ~$258 while EPS estimates barely
-            moved — the EPS→price relationship estimated on 2002–2022 does
+            moved - the EPS→price relationship estimated on 2002–2022 does
             not transfer across that regime break. One feature cannot carry
             a valuation regime change.
             """
@@ -196,9 +196,9 @@ def build() -> nbf.NotebookNode:
             ## 3. Multi-ticker MLP: 4 closes → 5th close (notebook 061)
 
             The original never ran (`import quandl` killed its single giant
-            cell). The rebuild keeps its architecture — 4 inputs, four
+            cell). The rebuild keeps its architecture - 4 inputs, four
             Dense(10, ReLU) layers, 1 linear output, Adam lr 0.01, MSE,
-            1,000 epochs — fixes the scaler leakage (it fit a separate
+            1,000 epochs - fixes the scaler leakage (it fit a separate
             scaler on the test set), replaces the weekend-gap duplication
             hack with sliding windows, and evaluates against a naive
             baseline. The full run takes ~50 min on CPU, so the notebook
@@ -247,10 +247,10 @@ def build() -> nbf.NotebookNode:
         ),
         md(
             """
-            ## 4. LSTM next-day close, QCOM (notebook 052 — rebuilt)
+            ## 4. LSTM next-day close, QCOM (notebook 052 - rebuilt)
 
             The original was a copied tutorial demo with someone else's
-            Alpha Vantage key, so it is not reproduced here — this is a
+            Alpha Vantage key, so it is not reproduced here - this is a
             from-scratch rebuild of the same idea (2-layer LSTM, 20-day
             window, next-day close) with original code, no key, a real
             held-out test set (the demo had none), and a scaler fit on
