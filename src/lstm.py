@@ -1,4 +1,4 @@
-"""Notebook 052: next-day QCOM close prediction with an LSTM — rebuilt.
+"""Notebook 052: next-day QCOM close prediction with an LSTM - rebuilt.
 
 The original was a copied tutorial demo ("Copy of Demo - Predicting Stock
 Prices with LSTM") with someone else's hard-coded Alpha Vantage key, so it
@@ -8,7 +8,7 @@ code, no key, and the tutorial's weaknesses fixed:
 
 - **Data**: QCOM adjusted closes from Yahoo Finance (cached in
   `data/qcom_daily_full.csv`), 2016-01-01 -> present. No API key anywhere.
-- **Split**: the demo had train/validation only — no held-out test set, so
+- **Split**: the demo had train/validation only - no held-out test set, so
   its "test" loss was a validation loss. This version splits 70/15/15
   (train/val/test, chronological) and reports all three.
 - **Scaling**: the demo's `Normalizer` was fit on the *entire* series,
@@ -18,7 +18,7 @@ code, no key, and the tutorial's weaknesses fixed:
   last timestep's output through a linear head. (The demo concatenated the
   final hidden states of *both* layers into its head; the last-step output
   is the standard formulation.)
-- **Evaluation**: the demo reported only normalised MSE loss — a number with
+- **Evaluation**: the demo reported only normalised MSE loss - a number with
   no dollar meaning. This version reports RMSE/MAE in dollars, directional
   accuracy, and a naive baseline (predict the last close in the window).
   A next-day model that cannot beat "tomorrow = today" has no edge.

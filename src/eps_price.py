@@ -1,7 +1,7 @@
 """Notebook 020: does IBM's quarterly EPS explain its monthly stock price?
 
 The original fetched IBM quarterly EPS estimates and monthly prices from
-Alpha Vantage, merged them into 88 rows, and drew a scatter plot — then
+Alpha Vantage, merged them into 88 rows, and drew a scatter plot - then
 stopped. The dataset was built, but the DNN the notebook was *for* was
 never built: the last cell is a stray `layers.Dense` snippet with no
 `layers`/`tf` import. It also carried a hard-coded Alpha Vantage key.
@@ -9,24 +9,24 @@ never built: the last cell is a stray `layers.Dense` snippet with no
 This module finishes the job:
 
 - **Dataset** (no key needed): month-end closes + analyst EPS *estimates*
-  at each earnings date, both from Yahoo Finance — the same concept as the
+  at each earnings date, both from Yahoo Finance - the same concept as the
   original's Alpha Vantage `estimatedEPS`, fetched without a key. 99 rows,
   2002-04 -> 2026-10. Cached in `data/ibm_eps_price.csv`.
 - **Models**: a linear-regression baseline and the small MLP the notebook
   intended (2 hidden layers, 16 + 8 units, ReLU, Adam), both predicting
   month-end close from the EPS estimate alone.
-- **Split**: chronological — the last 20% of months are the test set, so the
+- **Split**: chronological - the last 20% of months are the test set, so the
   model is always predicting the future, never the past.
 
 Two things the original got wrong, fixed here:
 
 - The original's price column came from `iloc[2]` of the Alpha Vantage
-  monthly frame (the row it labelled "low") — but its saved values match
+  monthly frame (the row it labelled "low") - but its saved values match
   neither the monthly low nor the monthly close exactly (Oct 2021: original
   124.62 vs Yahoo close 119.60 / low 119.14; Sep 2021 matches to 4 cents).
   The rebuild uses month-end closes explicitly and documents the gap.
 - The original rounded EPS to 1 decimal in one cell but merged the
-  unrounded values — cosmetic, but the rebuild keeps one consistent series.
+  unrounded values - cosmetic, but the rebuild keeps one consistent series.
 
 An Alpha Vantage fetch path is kept (`fetch_from_alpha_vantage`) for anyone
 with a key: it reads `ALPHA_VANTAGE_API_KEY` from the environment and never

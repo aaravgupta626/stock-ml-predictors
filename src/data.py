@@ -1,6 +1,6 @@
 """Data fetching for stock-ml-predictors.
 
-All data comes from Yahoo Finance via yfinance — no API key needed. (The
+All data comes from Yahoo Finance via yfinance - no API key needed. (The
 original notebooks used Alpha Vantage: 020 and 052 carried hard-coded keys,
 one of them someone else's. Those keys are gone; nothing in this repo needs
 one. The Alpha Vantage fetch path is kept in `src/eps_price.py` as an
@@ -62,7 +62,7 @@ def fetch_ibm_monthly() -> pd.DataFrame:
     """IBM month-end closes plus quarterly EPS estimates (notebook 020).
 
     Prices: month-end closes from Yahoo. EPS: analyst EPS *estimates* at
-    each earnings date from Yahoo's earnings calendar — the same concept as
+    each earnings date from Yahoo's earnings calendar - the same concept as
     the original's Alpha Vantage `estimatedEPS`, but fetched without a key.
     Yahoo caps the earnings calendar at 100 entries, so the series runs
     2002-04 -> 2026-10 (99 earnings months).

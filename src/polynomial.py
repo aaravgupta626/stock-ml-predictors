@@ -1,17 +1,17 @@
-"""Notebook 058: polynomial regression on QCOM's price history — and why it fails.
+"""Notebook 058: polynomial regression on QCOM's price history - and why it fails.
 
 The original fit a degree-10 polynomial in the *time index* to QCOM's full
 price history and reported in-sample R² 0.906, then extrapolated the curve
 past the data. Two problems:
 
-1. No train/test split — degree 10 on 7,535 points can memorise the curve.
+1. No train/test split - degree 10 on 7,535 points can memorise the curve.
    In-sample R² says nothing about prediction.
 2. The time index is not a feature. A polynomial in t is a trend line, not a
    model of price: it cannot know about earnings, rates, or anything else
    that moves the stock.
 
 This module re-runs the fit for degrees 1..10 on a time-based 80/20 split
-(first 80% train, last 20% test — no shuffling, because shuffling time
+(first 80% train, last 20% test - no shuffling, because shuffling time
 series leaks the future into training) and reports out-of-sample R², RMSE
 and MAE in dollars, against a naive baseline (predict the last training
 price forever).

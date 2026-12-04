@@ -1,8 +1,8 @@
 """Notebook 061: multi-ticker next-day-close predictor (Keras MLP).
 
-The original was a genuine personal project — a Keras model predicting the
+The original was a genuine personal project - a Keras model predicting the
 5th day's close from the previous 4 closes, for GIS, NKE, GS, IBM and AAPL
-(2016-2018) — but it never ran: the single 6,113-character cell died at
+(2016-2018) - but it never ran: the single 6,113-character cell died at
 `import quandl`, and it also used the dead `pandas_datareader` Yahoo reader.
 
 This rebuild keeps the idea and the architecture (4 inputs -> 4x Dense(10,
@@ -24,7 +24,7 @@ Metrics reported per ticker: test MSE (scaled units, the original's "Test
 loss"), RMSE/MAE in dollars, mean relative accuracy (the original's
 1 - |pred - actual| / actual), and directional accuracy (did the model get
 the up/down move vs the 4th day right). A naive baseline (predict the 4th
-day's close, i.e. "tomorrow = today") is reported alongside — a next-day
+day's close, i.e. "tomorrow = today") is reported alongside - a next-day
 model that cannot beat "no change" has no edge.
 """
 
@@ -81,7 +81,7 @@ def split_train_test(
     """Split on the calendar date, then window each side separately.
 
     Windowing after the split (rather than before) keeps every test window
-    inside the test period — no training close ever appears in a test input.
+    inside the test period - no training close ever appears in a test input.
     The first test window needs 4 prior closes, so the last 4 training
     closes seed it; those closes are inputs only, never targets.
     """
