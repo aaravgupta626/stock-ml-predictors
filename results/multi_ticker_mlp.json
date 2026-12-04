@@ -1,0 +1,72 @@
+[
+  {
+    "symbol": "GIS",
+    "n_train_windows": 498,
+    "n_test_windows": 122,
+    "test_loss_mse_scaled": 0.000832,
+    "test_rmse_usd": 0.5595,
+    "test_mae_usd": 0.4015,
+    "mean_relative_accuracy": 0.9876,
+    "directional_accuracy": 0.5328,
+    "naive_rmse_usd": 0.5219,
+    "naive_mae_usd": 0.3707,
+    "final_train_loss": 0.000701,
+    "final_val_loss": 0.000832
+  },
+  {
+    "symbol": "NKE",
+    "n_train_windows": 498,
+    "n_test_windows": 122,
+    "test_loss_mse_scaled": 0.003398,
+    "test_rmse_usd": 1.3454,
+    "test_mae_usd": 0.95,
+    "mean_relative_accuracy": 0.9861,
+    "directional_accuracy": 0.4918,
+    "naive_rmse_usd": 1.1672,
+    "naive_mae_usd": 0.7748,
+    "final_train_loss": 0.000921,
+    "final_val_loss": 0.003398
+  },
+  {
+    "symbol": "GS",
+    "n_train_windows": 498,
+    "n_test_windows": 122,
+    "test_loss_mse_scaled": 0.000692,
+    "test_rmse_usd": 2.9664,
+    "test_mae_usd": 2.0982,
+    "mean_relative_accuracy": 0.9885,
+    "directional_accuracy": 0.4508,
+    "naive_rmse_usd": 2.7804,
+    "naive_mae_usd": 1.9795,
+    "final_train_loss": 0.000565,
+    "final_val_loss": 0.000692
+  },
+  {
+    "symbol": "IBM",
+    "n_train_windows": 498,
+    "n_test_windows": 122,
+    "test_loss_mse_scaled": 0.027224,
+    "test_rmse_usd": 4.4192,
+    "test_mae_usd": 2.702,
+    "mean_relative_accuracy": 0.9684,
+    "directional_accuracy": 0.5164,
+    "naive_rmse_usd": 1.3611,
+    "naive_mae_usd": 0.924,
+    "final_train_loss": 0.001967,
+    "final_val_loss": 0.027224
+  },
+  {
+    "symbol": "AAPL",
+    "n_train_windows": 498,
+    "n_test_windows": 122,
+    "test_loss_mse_scaled": 0.00162,
+    "test_rmse_usd": 0.9946,
+    "test_mae_usd": 0.7307,
+    "mean_relative_accuracy": 0.9847,
+    "directional_accuracy": 0.5328,
+    "naive_rmse_usd": 0.8748,
+    "naive_mae_usd": 0.6328,
+    "final_train_loss": 0.000371,
+    "final_val_loss": 0.00162
+  }
+]

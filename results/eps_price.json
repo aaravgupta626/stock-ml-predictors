@@ -1,0 +1,18 @@
+[
+  {
+    "model": "linear regression",
+    "coef_usd_per_eps_dollar": 20.9,
+    "intercept_usd": 72.24,
+    "train_r2": 0.5343,
+    "test_r2": -1.3129,
+    "test_rmse_usd": 90.0,
+    "test_mae_usd": 73.3
+  },
+  {
+    "model": "MLP (16-8, ReLU, Adam lr 0.01, 300 epochs)",
+    "train_r2": 0.6459,
+    "test_r2": -1.1345,
+    "test_rmse_usd": 86.46,
+    "test_mae_usd": 70.89
+  }
+]
