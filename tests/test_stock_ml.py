@@ -1,4 +1,4 @@
-"""Tests for stock-ml-predictors — no network, no GPU, no training runs."""
+"""Tests for stock-ml-predictors - no network, no GPU, no training runs."""
 
 import sys
 from pathlib import Path
